@@ -66,6 +66,21 @@ static void u8err(const wchar_t *fmt, ...)
     va_end(ap);
 }
 
+/*
+ * If we are the only process attached to this console, the user launched us
+ * by double-clicking — the window would vanish before they can read anything.
+ */
+static void pause_if_own_console(void)
+{
+    DWORD pids[2];
+    if (GetConsoleProcessList(pids, 2) == 1) {
+        u8print(L"\n(this is a command-line tool — run it from a terminal; press Enter to close)");
+        fflush(stdout);
+        wchar_t line[8];
+        fgetws(line, 8, stdin);
+    }
+}
+
 static void init_console(void)
 {
     SetConsoleOutputCP(CP_UTF8);
@@ -398,6 +413,7 @@ int wmain(int argc, wchar_t **argv)
     int nfiles = 0;
 
     init_console();
+    atexit(pause_if_own_console);
 
     for (int i = 1; i < argc; i++) {
         if (argv[i][0] == L'-' && argv[i][1] != 0) {
