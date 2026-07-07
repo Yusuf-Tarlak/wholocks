@@ -12,8 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build kilit
-        run: gcc -std=c11 -O2 -Wall -Wextra -Werror -municode -o kilit.exe src/kilit.c -lrstrtmgr
+      - name: Build kilit (CLI)
+        run: gcc -std=c11 -O2 -Wall -Wextra -Werror -municode -o kilit.exe src/kilit.c src/rm_core.c -lrstrtmgr
+
+      - name: Build kilit-gui
+        run: gcc -std=c11 -O2 -Wall -Wextra -Werror -municode -mwindows -o kilit-gui.exe src/kilit_gui.c src/rm_core.c -lrstrtmgr -lcomctl32 -lcomdlg32 -lshell32
 
       - name: Build test helper
         run: gcc -std=c11 -O2 -Wall -Wextra -Werror -municode -o test/lockholder.exe test/lockholder.c
@@ -21,11 +24,13 @@ jobs:
       - name: Run integration tests
         run: powershell -ExecutionPolicy Bypass -File test/run_tests.ps1
 
-      - name: Upload binary
+      - name: Upload binaries
         uses: actions/upload-artifact@v4
         with:
           name: kilit
-          path: kilit.exe
+          path: |
+            kilit.exe
+            kilit-gui.exe
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -37,10 +42,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        run: gcc -std=c11 -O2 -Wall -Wextra -municode -o kilit.exe src/kilit.c -lrstrtmgr
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -municode -o kilit.exe src/kilit.c src/rm_core.c -lrstrtmgr
+          gcc -std=c11 -O2 -Wall -Wextra -municode -mwindows -o kilit-gui.exe src/kilit_gui.c src/rm_core.c -lrstrtmgr -lcomctl32 -lcomdlg32 -lshell32
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: kilit.exe
+          files: |
+            kilit.exe
+            kilit-gui.exe
           generate_release_notes: true
