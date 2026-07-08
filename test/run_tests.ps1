@@ -6,8 +6,8 @@ $root       = Split-Path -Parent $PSScriptRoot
 $kilit      = Join-Path $root "kilit.exe"
 $lockholder = Join-Path $PSScriptRoot "lockholder.exe"
 
-if (-not (Test-Path $kilit))      { Write-Host "kilit.exe not found — build first" -ForegroundColor Red; exit 1 }
-if (-not (Test-Path $lockholder)) { Write-Host "lockholder.exe not found — build first" -ForegroundColor Red; exit 1 }
+if (-not (Test-Path $kilit))      { Write-Host "kilit.exe not found - build first" -ForegroundColor Red; exit 1 }
+if (-not (Test-Path $lockholder)) { Write-Host "lockholder.exe not found - build first" -ForegroundColor Red; exit 1 }
 
 $script:failed = 0
 $script:passed = 0

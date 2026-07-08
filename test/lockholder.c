@@ -1,5 +1,5 @@
 /*
- * lockholder — test helper for kilit.
+ * lockholder - test helper for kilit.
  * Opens a file with no sharing (exclusive lock), creates a "<file>.ready"
  * marker so the test suite knows the lock is held, then sleeps.
  */

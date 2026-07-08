@@ -1,10 +1,10 @@
-# kilit 🔒
+# kilit
 
 [![CI](https://github.com/Yusuf-Tarlak/wholocks/actions/workflows/ci.yml/badge.svg)](https://github.com/Yusuf-Tarlak/wholocks/actions/workflows/ci.yml)
 
-**Find out which process has a file locked on Windows — and optionally kill it.**
+Find out which process has a file locked on Windows, and optionally kill it.
 
-Ever tried to delete a file and got *"The action can't be completed because the file is open in another program"* — without being told **which** program? `kilit` (Turkish for *lock*) answers that question from the command line, in a single dependency-free executable.
+Ever tried to delete a file and got *"The action can't be completed because the file is open in another program"*, without being told which program? `kilit` (Turkish for *lock*) answers that question from the command line.
 
 ```
 > kilit report.xlsx
@@ -16,12 +16,12 @@ C:\Users\yusuf\Desktop\report.xlsx: locked by 1 process
 
 ## Features
 
-- 🔍 Lists every process holding a lock: PID, friendly name, type, start time, executable path
-- 🔫 `-k` terminates the locking processes (with confirmation, and it refuses to touch critical system processes)
-- 🤖 `-j` prints JSON for scripting; `-q` gives you exit codes only
-- 🖱️ **kilit-gui.exe** — native Win32 GUI: drag & drop a file onto the window, see the lockers in a list, end them with a click. Same core, zero frameworks.
-- 📦 Tiny executables, zero dependencies, no installation
-- 🧪 Real integration tests: a helper process takes an exclusive lock and the test suite verifies detection, JSON output, and termination end-to-end
+- Lists every process holding a lock: PID, name, type, start time, executable path
+- `-k` terminates the locking processes, with confirmation. Critical system processes are refused.
+- `-j` prints JSON for scripting, `-q` gives you exit codes only
+- `kilit-gui.exe`: drag a file onto the window, see the lockers in a list, end them with a click
+- Small executables, zero dependencies, no installation
+- Integration tests against a real exclusive lock, run in CI on every push
 
 ## Usage
 
@@ -66,28 +66,28 @@ if ($LASTEXITCODE -eq 1) { Write-Host "someone is still using the DLL" }
 
 ## GUI
 
-Prefer clicking to typing? Run **`kilit-gui.exe`** and drop a file onto the window (or pass a file as an argument — dragging a file onto the exe in Explorer works too). It shows the locking processes in a list; select one and click *End selected process*. The GUI is raw Win32 (`CreateWindowExW`, ListView, `WM_DROPFILES`) sharing the exact same [rm_core.c](src/rm_core.c) as the CLI.
+Run `kilit-gui.exe` and drop a file onto the window, or pass a file as an argument (dragging a file onto the exe in Explorer works too). It shows the locking processes in a list; select one and click *End selected process*. The GUI is plain Win32 and shares the same [rm_core.c](src/rm_core.c) as the CLI.
 
 ## How it works
 
-`kilit` uses the Windows **Restart Manager** API (`RmStartSession` → `RmRegisterResources` → `RmGetList`) — the same mechanism Windows Installer uses to figure out which applications must be closed before it can replace a file. This is more reliable than scanning open handles: it maps handles to processes kernel-side, resolves friendly application names, and pairs each PID with its process start time so recycled PIDs are never misidentified.
+`kilit` uses the Windows Restart Manager API (`RmStartSession` / `RmRegisterResources` / `RmGetList`), the same mechanism Windows Installer uses to figure out which applications must be closed before it can replace a file. This is more reliable than scanning open handles: it maps handles to processes kernel-side, resolves application names, and pairs each PID with its process start time so recycled PIDs are never misidentified.
 
 ### Limitations
 
-- Locks held by the kernel or the `System` process (PID 4) are not attributed — the file will show as *not locked* even though deletion may still fail.
-- Some protected processes hide their executable path from non-elevated queries; `kilit` still shows their PID and name.
+- Locks held by the kernel or the System process (PID 4) are not attributed. The file will show as not locked even though deletion may still fail.
+- Some protected processes hide their executable path from non-elevated queries; kilit still shows their PID and name.
 - Works on files, not directories.
 
 ## Building
 
-Requires MinGW-w64 `gcc` (e.g. [WinLibs](https://winlibs.com/)):
+Requires MinGW-w64 gcc (e.g. [WinLibs](https://winlibs.com/)):
 
 ```
 gcc -std=c11 -O2 -Wall -Wextra -municode -o kilit.exe src/kilit.c src/rm_core.c -lrstrtmgr
 gcc -std=c11 -O2 -Wall -Wextra -municode -mwindows -o kilit-gui.exe src/kilit_gui.c src/rm_core.c -lrstrtmgr -lcomctl32 -lcomdlg32 -lshell32
 ```
 
-or just run `build.bat` / `make`. There are no other dependencies — only the Win32 API.
+or just run `build.bat` / `make`. There are no other dependencies, only the Win32 API.
 
 ## Testing
 
@@ -95,8 +95,8 @@ or just run `build.bat` / `make`. There are no other dependencies — only the W
 make test
 ```
 
-builds the `lockholder` helper (which opens a file with no sharing flags), then runs [test/run_tests.ps1](test/run_tests.ps1): detection, PID matching, JSON validity, kill behavior, and exit codes are verified against a real exclusive lock. The same suite runs in CI on every push.
+builds the `lockholder` helper (which opens a file with no sharing flags), then runs [test/run_tests.ps1](test/run_tests.ps1): detection, PID matching, JSON validity, kill behavior and exit codes are verified against a real exclusive lock. The same suite runs in CI on every push.
 
 ## License
 
-[MIT](LICENSE) © Yusuf Tarlak
+[MIT](LICENSE)

@@ -1,5 +1,5 @@
 /*
- * rm_core — shared Restart Manager plumbing for the kilit CLI and GUI.
+ * rm_core - shared Restart Manager plumbing for the kilit CLI and GUI.
  */
 #ifndef RM_CORE_H
 #define RM_CORE_H

@@ -1,5 +1,5 @@
 /*
- * kilit — find out which process has a file locked on Windows.
+ * kilit - find out which process has a file locked on Windows.
  *
  * Dependency-free C11. Uses the Restart Manager API (the same mechanism
  * Windows Installer uses to detect files in use). Core logic lives in
@@ -68,13 +68,13 @@ static void u8err(const wchar_t *fmt, ...)
 
 /*
  * If we are the only process attached to this console, the user launched us
- * by double-clicking — the window would vanish before they can read anything.
+ * by double-clicking - the window would vanish before they can read anything.
  */
 static void pause_if_own_console(void)
 {
     DWORD pids[2];
     if (GetConsoleProcessList(pids, 2) == 1) {
-        u8print(L"\n(this is a command-line tool — run it from a terminal,"
+        u8print(L"\n(this is a command-line tool - run it from a terminal,"
                 L" or use kilit-gui.exe; press Enter to close)");
         fflush(stdout);
         wchar_t line[8];
@@ -128,7 +128,7 @@ static void print_human(const wchar_t *path, const RM_PROCESS_INFO *procs, UINT 
                 procs[i].strAppName,
                 CLR(L"90"), rm_app_type_str(procs[i].ApplicationType), started, CLR(L"0"));
         u8print(L"         %s%s%s\n",
-                CLR(L"90"), have_image ? image : L"(path unavailable — access denied)", CLR(L"0"));
+                CLR(L"90"), have_image ? image : L"(path unavailable - access denied)", CLR(L"0"));
     }
 }
 
@@ -140,16 +140,16 @@ static void print_kill_result(const RM_PROCESS_INFO *p, KillResult r)
         u8print(L"  [%lu] %sterminated%s\n", pid, CLR(L"32"), CLR(L"0"));
         break;
     case KILL_SKIPPED_CRITICAL:
-        u8print(L"  [%lu] %sskipped%s — critical system process\n", pid, CLR(L"33"), CLR(L"0"));
+        u8print(L"  [%lu] %sskipped%s - critical system process\n", pid, CLR(L"33"), CLR(L"0"));
         break;
     case KILL_SKIPPED_SELF:
-        u8print(L"  [%lu] %sskipped%s — that's me\n", pid, CLR(L"33"), CLR(L"0"));
+        u8print(L"  [%lu] %sskipped%s - kilit itself\n", pid, CLR(L"33"), CLR(L"0"));
         break;
     case KILL_GONE:
         u8print(L"  [%lu] already exited\n", pid);
         break;
     default:
-        u8print(L"  [%lu] %sfailed%s — access denied (try an elevated prompt)\n",
+        u8print(L"  [%lu] %sfailed%s - access denied (try an elevated prompt)\n",
                 pid, CLR(L"31"), CLR(L"0"));
         break;
     }
@@ -225,7 +225,7 @@ static void print_json_file(const wchar_t *path, const RM_PROCESS_INFO *procs, U
 static void print_help(void)
 {
     u8print(
-        L"kilit %s — find out which process has a file locked\n"
+        L"kilit %s - find out which process has a file locked\n"
         L"\n"
         L"usage: kilit [options] <file> [<file> ...]\n"
         L"\n"
@@ -323,7 +323,7 @@ int wmain(int argc, wchar_t **argv)
             if (attrs == INVALID_FILE_ATTRIBUTES)
                 err = L"cannot access file (does it exist?)";
             else if (attrs & FILE_ATTRIBUTE_DIRECTORY)
-                err = L"is a directory — kilit works on files";
+                err = L"is a directory - kilit works on files";
         }
 
         RM_PROCESS_INFO *procs = NULL;

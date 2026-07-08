@@ -1,5 +1,5 @@
 /*
- * kilit-gui — drag & drop GUI for kilit.
+ * kilit-gui - drag & drop GUI for kilit.
  *
  * Native Win32, no frameworks. Drop a file onto the window (or browse to it)
  * to see which processes hold it locked; select one and end it.
@@ -59,7 +59,7 @@ static void refresh(HWND hwnd)
     clear_results();
     GetWindowTextW(g_hPath, input, MAX_FULL_PATH);
     if (input[0] == 0) {
-        set_status(L"Drop a file onto this window, or click Browse…");
+        set_status(L"Drop a file onto this window, or click Browse...");
         return;
     }
 
@@ -70,24 +70,24 @@ static void refresh(HWND hwnd)
     }
     DWORD attrs = GetFileAttributesW(full);
     if (attrs == INVALID_FILE_ATTRIBUTES) {
-        set_status(L"Cannot access that file — does it exist?");
+        set_status(L"Cannot access that file - does it exist?");
         return;
     }
     if (attrs & FILE_ATTRIBUTE_DIRECTORY) {
-        set_status(L"That is a directory — kilit works on files.");
+        set_status(L"That is a directory - kilit works on files.");
         return;
     }
 
     DWORD rc = rm_get_lockers(full, &g_procs, &g_nprocs);
     if (rc != ERROR_SUCCESS) {
         set_status(rc == ERROR_ACCESS_DENIED
-                   ? L"Access denied — try running kilit-gui as administrator."
+                   ? L"Access denied - try running kilit-gui as administrator."
                    : L"Restart Manager query failed.");
         return;
     }
 
     if (g_nprocs == 0) {
-        set_status(L"Not locked. ✔  (kernel/System locks cannot be detected)");
+        set_status(L"Not locked. (Kernel/System locks cannot be detected.)");
         return;
     }
 
@@ -110,7 +110,7 @@ static void refresh(HWND hwnd)
         ListView_SetItemText(g_hList, (int)i, 3, buf);
 
         if (!rm_get_process_image(&g_procs[i].Process, buf, MAX_FULL_PATH))
-            wcscpy(buf, L"(path unavailable — access denied)");
+            wcscpy(buf, L"(path unavailable - access denied)");
         ListView_SetItemText(g_hList, (int)i, 4, buf);
     }
 
@@ -142,16 +142,16 @@ static void kill_selected(HWND hwnd)
     case KILL_OK:
         break;
     case KILL_SKIPPED_CRITICAL:
-        MessageBoxW(hwnd, L"That is a critical system process — refusing to end it.",
+        MessageBoxW(hwnd, L"That is a critical system process - refusing to end it.",
                     L"kilit", MB_OK | MB_ICONERROR);
         break;
     case KILL_SKIPPED_SELF:
         MessageBoxW(hwnd, L"That process is kilit itself.", L"kilit", MB_OK | MB_ICONINFORMATION);
         break;
     case KILL_GONE:
-        break; /* already exited — refresh will show reality */
+        break; /* already exited; the refresh below updates the list */
     default:
-        MessageBoxW(hwnd, L"Could not end the process — access denied.\n"
+        MessageBoxW(hwnd, L"Could not end the process - access denied.\n"
                           L"Try running kilit-gui as administrator.",
                     L"kilit", MB_OK | MB_ICONERROR);
         break;
@@ -213,7 +213,7 @@ static void on_create(HWND hwnd)
     g_font = CreateFontIndirectW(&ncm.lfMessageFont);
 
     g_hPath    = make_ctl(hwnd, L"EDIT", L"", WS_BORDER | ES_AUTOHSCROLL, IDC_PATH);
-    g_hBrowse  = make_ctl(hwnd, L"BUTTON", L"Browse…", BS_PUSHBUTTON, IDC_BROWSE);
+    g_hBrowse  = make_ctl(hwnd, L"BUTTON", L"Browse...", BS_PUSHBUTTON, IDC_BROWSE);
     g_hRefresh = make_ctl(hwnd, L"BUTTON", L"Refresh", BS_PUSHBUTTON, IDC_REFRESH);
     g_hList    = make_ctl(hwnd, WC_LISTVIEWW, L"",
                           LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER,
@@ -237,7 +237,7 @@ static void on_create(HWND hwnd)
 
     EnableWindow(g_hKill, FALSE);
     DragAcceptFiles(hwnd, TRUE);
-    set_status(L"Drop a file onto this window, or click Browse…");
+    set_status(L"Drop a file onto this window, or click Browse...");
 }
 
 static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
@@ -313,7 +313,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE hPrev, LPWSTR cmdLine, int nShow)
     RegisterClassW(&wc);
 
     HWND hwnd = CreateWindowExW(WS_EX_ACCEPTFILES, L"KilitWnd",
-                                L"kilit — who is locking this file?",
+                                L"kilit - who is locking this file?",
                                 WS_OVERLAPPEDWINDOW,
                                 CW_USEDEFAULT, CW_USEDEFAULT, 900, 420,
                                 NULL, NULL, hInst, NULL);
