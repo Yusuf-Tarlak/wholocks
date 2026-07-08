@@ -5,7 +5,7 @@
  * Windows Installer uses to detect files in use). Core logic lives in
  * rm_core.c, shared with the GUI (kilit_gui.c).
  *
- * https://github.com/Yusuf-Tarlak/kilit
+ * https://github.com/Yusuf-Tarlak/wholocks
  */
 #define _WIN32_WINNT 0x0601
 #ifndef UNICODE

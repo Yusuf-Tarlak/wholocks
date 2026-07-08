@@ -1,6 +1,6 @@
 # kilit 🔒
 
-[![CI](https://github.com/Yusuf-Tarlak/kilit/actions/workflows/ci.yml/badge.svg)](https://github.com/Yusuf-Tarlak/kilit/actions/workflows/ci.yml)
+[![CI](https://github.com/Yusuf-Tarlak/wholocks/actions/workflows/ci.yml/badge.svg)](https://github.com/Yusuf-Tarlak/wholocks/actions/workflows/ci.yml)
 
 **Find out which process has a file locked on Windows — and optionally kill it.**
 
