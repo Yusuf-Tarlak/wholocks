@@ -1,6 +1,12 @@
 # kilit
 
+**English** | [Türkçe](README.tr.md)
+
 [![CI](https://github.com/Yusuf-Tarlak/wholocks/actions/workflows/ci.yml/badge.svg)](https://github.com/Yusuf-Tarlak/wholocks/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Yusuf-Tarlak/wholocks)](https://github.com/Yusuf-Tarlak/wholocks/releases/latest)
+![Language](https://img.shields.io/badge/language-C11-blue)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Find out which process has a file locked on Windows, and optionally kill it.
 
@@ -13,6 +19,19 @@ C:\Users\yusuf\Desktop\report.xlsx: locked by 1 process
   [17224] Microsoft Excel  (Application, started 2026-07-07 09:14)
          C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE
 ```
+
+## Download
+
+Grab the binaries from the
+[latest release](https://github.com/Yusuf-Tarlak/wholocks/releases/latest):
+
+- `kilit.exe`: the command-line tool
+- `kilit-gui.exe`: the drag & drop window
+
+Both are standalone executables for 64-bit Windows: nothing to install. Put
+`kilit.exe` somewhere on your `PATH` to use it from any terminal. They are
+not code-signed, so Windows SmartScreen may warn on first launch (More info,
+then Run anyway).
 
 ## Features
 
@@ -67,6 +86,8 @@ if ($LASTEXITCODE -eq 1) { Write-Host "someone is still using the DLL" }
 ## GUI
 
 Run `kilit-gui.exe` and drop a file onto the window, or pass a file as an argument (dragging a file onto the exe in Explorer works too). It shows the locking processes in a list; select one and click *End selected process*. The GUI is plain Win32 and shares the same [rm_core.c](src/rm_core.c) as the CLI.
+
+![kilit-gui showing the process that locks a file](docs/kilit-gui.png)
 
 ## How it works
 
